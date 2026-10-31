@@ -2,636 +2,440 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Your Name | Travel Portfolio</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="A minimalist travel portfolio to showcase stories, photos, and trips around the world." />
+  <title>Pixels &amp; Pasta — Travel Films &amp; Photography</title>
+  <meta name="description" content="Pixels & Pasta is a travel vlogging, photography and videography channel — short films, reels and stills from the road." />
+  <meta property="og:title" content="Pixels & Pasta — Travel Films & Photography" />
+  <meta property="og:description" content="Short films, reels and stills from mountains, rivers, cities and the tables in between." />
+  <meta property="og:image" content="assets/work/himalayan-trail.jpg" />
+  <link rel="icon" href="assets/logo.jpg" />
 
-  <!-- Google Font -->
-  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      --bg-dark: #111111;
-      --bg-light: #ffffff;
-      --accent: #ff6b6b;
-      --accent-soft: rgba(255, 107, 107, 0.08);
-      --text-main: #111111;
-      --text-muted: #777777;
-      --border-subtle: #e5e5e5;
-      --radius-lg: 18px;
-      --radius-pill: 999px;
-      --shadow-soft: 0 20px 40px rgba(0, 0, 0, 0.18);
-      --shadow-card: 0 18px 35px rgba(15, 15, 15, 0.1);
-      --max-width: 1080px;
+      --bg: #fafaf7;
+      --surface: #f1f0eb;
+      --text: #161616;
+      --muted: #6a6a66;
+      --line: #e2e1db;
+      --accent: #c86f1f;
+      --max: 1200px;
+      --gutter: clamp(16px, 4vw, 48px);
+      --serif: "Instrument Serif", Georgia, serif;
+      --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111110;
+        --surface: #1a1a18;
+        --text: #f0efe9;
+        --muted: #9a9993;
+        --line: #2b2b28;
+        --accent: #e8954a;
+      }
     }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    * { margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
 
     body {
-      font-family: "Raleway", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: radial-gradient(circle at top, #222 0, #050505 55%, #000 100%);
-      color: #ffffff;
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.6;
+      background: var(--bg);
+      color: var(--text);
       -webkit-font-smoothing: antialiased;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
 
-    img {
-      max-width: 100%;
-      display: block;
-    }
-
-    /* Layout wrapper */
-    .page {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 32px 20px;
-    }
-
-    .shell {
-      background: #070707;
-      border-radius: 32px;
-      box-shadow: var(--shadow-soft);
-      max-width: var(--max-width);
+    .wrap {
       width: 100%;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.04);
-      display: grid;
-      grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 var(--gutter);
     }
 
-    @media (max-width: 860px) {
-      .shell {
-        grid-template-columns: 1fr;
-        border-radius: 24px;
-      }
+    .label {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
     }
 
-    /* Left panel (hero + trips) */
-    .left {
-      padding: 32px 32px 28px 32px;
-      display: flex;
-      flex-direction: column;
-      gap: 32px;
+    h1, h2 {
+      font-family: var(--serif);
+      font-weight: 400;
+      line-height: 1.02;
+      letter-spacing: -0.01em;
     }
+    h1 em, h2 em { color: var(--accent); }
 
-    @media (max-width: 600px) {
-      .left {
-        padding: 22px 18px 20px 18px;
-      }
+    h2 { font-size: clamp(36px, 5vw, 56px); }
+
+    .muted { color: var(--muted); }
+
+    .link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+      border-bottom: 1px solid currentColor;
+      padding-bottom: 2px;
     }
+    .link:hover { color: var(--accent); }
 
-    .tagline {
+    .btn {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 12px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.6);
-      background: rgba(255, 255, 255, 0.04);
-      padding: 6px 14px;
-      border-radius: var(--radius-pill);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      width: fit-content;
-    }
-
-    .tagline-dot {
-      width: 8px;
-      height: 8px;
+      padding: 12px 22px;
       border-radius: 999px;
-      background: var(--accent);
-      box-shadow: 0 0 12px rgba(255, 107, 107, 0.9);
-    }
-
-    .title-block {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .title-block h1 {
-      font-size: clamp(32px, 4vw, 40px);
-      line-height: 1.1;
-      font-weight: 600;
-      letter-spacing: 0.03em;
-    }
-
-    .title-block h1 span {
-      color: var(--accent);
-    }
-
-    .title-block p {
+      font-weight: 500;
       font-size: 15px;
-      line-height: 1.7;
-      color: rgba(255, 255, 255, 0.78);
-      max-width: 520px;
+      background: var(--text);
+      color: var(--bg);
+      transition: opacity 0.15s ease;
+    }
+    .btn:hover { opacity: 0.85; }
+
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    /* Header */
+    header { border-bottom: 1px solid var(--line); }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -0.01em; }
+    .brand img { width: 32px; height: 32px; border-radius: 50%; }
+    .nav ul { display: flex; gap: 28px; list-style: none; font-size: 15px; color: var(--muted); }
+    .nav ul a:hover { color: var(--text); }
+
+    @media (max-width: 640px) {
+      .nav ul { gap: 18px; font-size: 14px; }
+      .nav ul li:nth-child(2) { display: none; }
     }
 
-    .chips {
+    /* Hero */
+    .hero { padding: clamp(64px, 11vw, 140px) 0 clamp(48px, 7vw, 88px); }
+    .hero h1 { font-size: clamp(52px, 9vw, 120px); max-width: 11ch; margin: 18px 0 28px; }
+    .hero p { font-size: clamp(17px, 1.6vw, 19px); max-width: 46ch; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; margin-top: 36px; }
+
+    /* Work */
+    section { padding: clamp(56px, 8vw, 104px) 0; }
+
+    .section-head {
       display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 6px;
-    }
-
-    .chip {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.16em;
-      padding: 6px 12px;
-      border-radius: var(--radius-pill);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      color: rgba(255, 255, 255, 0.7);
-      background: rgba(255, 255, 255, 0.02);
-    }
-
-    /* Trips section */
-    .section-label {
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.18em;
-      color: rgba(255, 255, 255, 0.58);
-      margin-bottom: 14px;
-    }
-
-    .trips-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.1fr);
       gap: 16px;
+      margin-bottom: 36px;
     }
 
-    @media (max-width: 700px) {
-      .trips-grid {
-        grid-template-columns: 1fr;
-      }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px 16px;
     }
 
-    .trip-card {
-      border-radius: 18px;
-      overflow: hidden;
-      background: linear-gradient(145deg, #151515, #050505);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: var(--shadow-card);
-      display: flex;
-      flex-direction: column;
-    }
+    .tile { display: flex; flex-direction: column; gap: 12px; }
+    .tile.wide { grid-column: span 2; }
 
-    .trip-media {
+    .frame {
       position: relative;
       overflow: hidden;
-      max-height: 210px;
+      border-radius: 4px;
+      background: var(--surface);
+      aspect-ratio: 4 / 5;
     }
+    .tile.wide .frame { aspect-ratio: auto; height: 100%; }
+    .tile.wide { display: grid; grid-template-rows: 1fr auto; }
 
-    .trip-media img {
-      width: 100%;
-      height: 210px;
-      object-fit: cover;
-      transform: scale(1.02);
-      transition: transform 0.6s ease;
-    }
-
-    .trip-card:hover .trip-media img {
-      transform: scale(1.075);
-    }
-
-    .trip-pill {
-      position: absolute;
-      bottom: 12px;
-      left: 12px;
-      padding: 6px 12px;
-      border-radius: var(--radius-pill);
-      background: rgba(0, 0, 0, 0.7);
-      color: #ffffff;
-      font-size: 11px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-    }
-
-    .trip-body {
-      padding: 14px 16px 16px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .trip-title {
-      font-size: 16px;
-      font-weight: 500;
-    }
-
-    .trip-meta {
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.16em;
-      color: rgba(255, 255, 255, 0.5);
-    }
-
-    .trip-summary {
-      font-size: 13px;
-      line-height: 1.6;
-      color: rgba(255, 255, 255, 0.78);
-      margin-top: 4px;
-    }
-
-    .trip-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 8px;
-    }
-
-    .trip-tag {
-      font-size: 11px;
-      padding: 4px 10px;
-      border-radius: var(--radius-pill);
-      background: rgba(255, 255, 255, 0.06);
-      color: rgba(255, 255, 255, 0.75);
-    }
-
-    .more-link {
-      margin-top: 10px;
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.16em;
-      color: var(--accent);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .more-link span {
-      font-size: 15px;
-      translate: 0 0;
-      transition: translate 0.25s ease;
-    }
-
-    .more-link:hover span {
-      translate: 3px 0;
-    }
-
-    /* Right panel (about + contact) */
-    .right {
-      background: #ffffff;
-      color: var(--text-main);
-      padding: 30px 26px 26px 26px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
-    @media (max-width: 860px) {
-      .right {
-        border-top: 1px solid rgba(255, 255, 255, 0.06);
-      }
-    }
-
-    @media (max-width: 600px) {
-      .right {
-        padding: 22px 18px 20px 18px;
-      }
-    }
-
-    .profile-header {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 10px;
-    }
-
-    .avatar {
-      width: 52px;
-      height: 52px;
-      border-radius: 18px;
-      overflow: hidden;
-      border: 1px solid var(--border-subtle);
-    }
-
-    .avatar img {
+    .frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
     }
+    .tile:hover .frame img { transform: scale(1.035); }
 
-    .profile-header-text h2 {
-      font-size: 18px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-
-    .profile-header-text p {
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.18em;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .about-text {
-      font-size: 14px;
-      line-height: 1.7;
-      color: #444444;
-      margin-bottom: 16px;
-    }
-
-    .mini-grid {
+    .play {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 18px;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.9);
+      color: #161616;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .play svg { width: 13px; height: 13px; margin-left: 2px; }
+    .tile:hover .play, .tile:focus-visible .play { opacity: 1; transform: none; }
+
+    .caption { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
+    .caption strong { font-weight: 500; }
+    .caption span { color: var(--muted); white-space: nowrap; }
+
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: repeat(2, 1fr); gap: 24px 12px; }
+      .tile.wide .frame { aspect-ratio: 2 / 1; height: auto; }
+    }
+    @media (max-width: 480px) {
+      .caption { flex-direction: column; gap: 0; font-size: 13px; }
+    }
+    @media (hover: none) {
+      .play { opacity: 1; transform: none; }
     }
 
-    .stat-pill {
-      padding: 10px 12px;
-      border-radius: 14px;
-      background: #fafafa;
-      border: 1px solid var(--border-subtle);
+    /* Services */
+    .services {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line);
+    }
+    .service { padding: 28px 28px 8px 0; }
+    .service + .service { padding-left: 28px; border-left: 1px solid var(--line); }
+    .service .num { font-family: var(--serif); font-size: 22px; color: var(--accent); }
+    .service h3 { font-size: 20px; font-weight: 500; margin: 10px 0 8px; letter-spacing: -0.01em; }
+
+    @media (max-width: 760px) {
+      .services { grid-template-columns: 1fr; }
+      .service, .service + .service { padding: 24px 0; border-left: 0; }
+      .service + .service { border-top: 1px solid var(--line); }
     }
 
-    .stat-label {
-      font-size: 11px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 2px;
-    }
-
-    .stat-value {
-      font-size: 14px;
-      font-weight: 500;
-    }
-
-    .cta-block {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .primary-btn {
-      border: none;
-      outline: none;
-      cursor: pointer;
-      border-radius: var(--radius-pill);
-      padding: 11px 18px;
-      font-size: 13px;
-      font-weight: 500;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      display: inline-flex;
+    /* About */
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: clamp(32px, 6vw, 88px);
       align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: linear-gradient(135deg, var(--accent), #ff9f43);
-      color: #ffffff;
-      box-shadow: 0 18px 30px rgba(255, 107, 107, 0.3);
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .about-img {
+      aspect-ratio: 1;
+      border-radius: 50%;
+      overflow: hidden;
+      max-width: 360px;
       width: 100%;
+      justify-self: center;
+      background: var(--surface);
+    }
+    .about-img img { width: 100%; height: 100%; object-fit: cover; }
+    .about h2 { margin: 14px 0 20px; }
+    .about p + p { margin-top: 14px; }
+
+    @media (max-width: 760px) {
+      .about { grid-template-columns: 1fr; }
+      .about-img { max-width: 220px; justify-self: start; }
     }
 
-    .primary-btn:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 22px 38px rgba(255, 107, 107, 0.38);
+    /* Contact */
+    .contact {
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      text-align: center;
     }
+    .contact h2 { font-size: clamp(40px, 6vw, 72px); max-width: 16ch; margin: 16px auto 20px; }
+    .contact p { max-width: 44ch; margin: 0 auto 32px; }
+    .contact .hero-actions { justify-content: center; margin-top: 0; }
 
-    .primary-btn span {
-      font-size: 15px;
-    }
+    footer { padding: 28px 0; font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); }
+    footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    footer a:hover { color: var(--text); }
 
-    .secondary-note {
-      font-size: 12px;
-      line-height: 1.6;
-      color: var(--text-muted);
-      background: var(--accent-soft);
-      border-radius: 12px;
-      padding: 10px 12px;
-    }
-
-    /* Contact + social */
-    .contact-block {
-      border-top: 1px solid #f1f1f1;
-      padding-top: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .contact-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      font-size: 13px;
-      color: #333333;
-    }
-
-    .contact-label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.16em;
-      color: var(--text-muted);
-    }
-
-    .contact-email {
-      padding: 4px 8px;
-      border-radius: 999px;
-      background: #f5f5f5;
-      border: 1px dashed var(--border-subtle);
-      font-size: 12px;
-    }
-
-    .social-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .social-links {
-      display: flex;
-      gap: 10px;
-    }
-
-    .social-pill {
-      width: 30px;
-      height: 30px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 15px;
-      background: #f5f5f5;
-      color: #111111;
-      border: 1px solid #e1e1e1;
-      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
-    }
-
-    .social-pill:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 10px 20px rgba(15, 15, 15, 0.12);
-      background: #ffffff;
-    }
-
-    .copyright {
-      font-size: 11px;
-      color: var(--text-muted);
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
     }
   </style>
 </head>
+
 <body>
-  <main class="page">
-    <section class="shell">
-      <!-- LEFT: Hero + highlighted trips -->
-      <div class="left">
-        <header>
-          <div class="tagline">
-            <span class="tagline-dot"></span>
-            <span>Slow travel stories</span>
-          </div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4v16l14-8z"/></symbol>
+  </svg>
 
-          <div class="title-block">
-            <h1>
-              Wander with <span>Your&nbsp;Name</span>
-            </h1>
-            <p>
-              A visual journal of places that changed the way life feels: misty mountain towns, chaotic cities, and quiet corners in between.
-              Each trip here is less about ticking boxes and more about staying long enough to belong for a while.
-            </p>
+  <header>
+    <nav class="wrap nav" aria-label="Main">
+      <a class="brand" href="#top">
+        <img src="assets/logo.jpg" alt="" width="32" height="32" />
+        Pixels &amp; Pasta
+      </a>
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
 
-            <div class="chips">
-              <span class="chip">Backpacking</span>
-              <span class="chip">Mountains & Coasts</span>
-              <span class="chip">Hostels & Locals</span>
-            </div>
-          </div>
-        </header>
-
-        <section>
-          <p class="section-label">Featured trips</p>
-
-          <div class="trips-grid">
-            <!-- Trip 1 -->
-            <article class="trip-card">
-              <div class="trip-media">
-                <img src="https://images.pexels.com/photos/672358/pexels-photo-672358.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Paragliding over a mountain town" />
-                <span class="trip-pill">Bir Billing · India</span>
-              </div>
-              <div class="trip-body">
-                <h3 class="trip-title">Running off a cliff into clouds</h3>
-                <p class="trip-meta">Himachal • 4 days · Hostel</p>
-                <p class="trip-summary">
-                  Sunrise flights, chai in tiny cafés, and evenings spent trading stories with strangers who all arrived “just for a weekend” and never really left.
-                </p>
-                <div class="trip-tags">
-                  <span class="trip-tag">Paragliding</span>
-                  <span class="trip-tag">Cafés</span>
-                  <span class="trip-tag">Work-remote</span>
-                </div>
-              </div>
-            </article>
-
-            <!-- Trip 2 -->
-            <article class="trip-card">
-              <div class="trip-media">
-                <img src="https://images.pexels.com/photos/1796726/pexels-photo-1796726.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Alpine village in Switzerland" />
-                <span class="trip-pill">Lauterbrunnen · Switzerland</span>
-              </div>
-              <div class="trip-body">
-                <h3 class="trip-title">Valley of waterfalls and slow trains</h3>
-                <p class="trip-meta">Europe • 7 days · Budget rail</p>
-                <p class="trip-summary">
-                  Long walks between villages, cheap train hacks, and hiking routes that feel unreal even when your legs are on fire.
-                </p>
-                <div class="trip-tags">
-                  <span class="trip-tag">Solo</span>
-                  <span class="trip-tag">Hiking</span>
-                  <span class="trip-tag">Photo diary</span>
-                </div>
-              </div>
-            </article>
-          </div>
-
-          <a href="#contact" class="more-link">
-            See all journeys <span>→</span>
-          </a>
-        </section>
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <p class="label">Travel films · Photography · Videography</p>
+        <h1>Stories from the road, <em>told in frames.</em></h1>
+        <p class="muted">
+          A travel vlogging and photography channel — short films, reels and stills from mountains,
+          rivers, cities and the tables in between.
+        </p>
+        <div class="hero-actions">
+          <a class="btn" href="#work">View work</a>
+          <a class="link" href="https://www.instagram.com/pixelsandpasta/" target="_blank" rel="noopener">Watch on Instagram ↗</a>
+        </div>
       </div>
+    </section>
 
-      <!-- RIGHT: About + contact -->
-      <aside class="right" id="contact">
+    <section id="work" style="padding-top: 0">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Selected work</h2>
+          <p class="label">2025 — 2026</p>
+        </div>
+
+        <div class="grid">
+          <a class="tile wide" href="https://www.instagram.com/pixelsandpasta/reel/Dc6IWZVtx3b/" target="_blank" rel="noopener">
+            <div class="frame">
+              <img src="assets/work/himalayan-trail.jpg" width="710" height="355" alt="Trekkers and a dog walking a forest road in the Himalayas" />
+              <span class="play" aria-hidden="true"><svg><use href="#i-play" /></svg></span>
+            </div>
+            <div class="caption"><strong>Himalayan Trail</strong><span>Trek film</span></div>
+          </a>
+
+          <a class="tile" href="https://www.instagram.com/pixelsandpasta/" target="_blank" rel="noopener">
+            <div class="frame">
+              <img src="assets/work/backwaters.jpg" width="704" height="880" alt="The bow of a wooden boat moving through mangrove backwaters" />
+              <span class="play" aria-hidden="true"><svg><use href="#i-play" /></svg></span>
+            </div>
+            <div class="caption"><strong>Backwaters</strong><span>Reel</span></div>
+          </a>
+
+          <a class="tile" href="https://www.instagram.com/pixelsandpasta/reel/DSZzmW7kgqr/" target="_blank" rel="noopener">
+            <div class="frame">
+              <img src="assets/work/live-session.jpg" width="640" height="800" loading="lazy" alt="A guitarist and singer performing in an old restaurant" />
+              <span class="play" aria-hidden="true"><svg><use href="#i-play" /></svg></span>
+            </div>
+            <div class="caption"><strong>Live Session</strong><span>Reel</span></div>
+          </a>
+
+          <a class="tile" href="https://www.instagram.com/pixelsandpasta/p/DRlzEr5kwlj/" target="_blank" rel="noopener">
+            <div class="frame">
+              <img src="assets/work/table.jpg" width="720" height="900" loading="lazy" alt="An orange drink with a mint garnish on a wooden table" />
+            </div>
+            <div class="caption"><strong>At the Table</strong><span>Photo</span></div>
+          </a>
+
+          <a class="tile" href="https://www.instagram.com/pixelsandpasta/reel/DVK-25akl78/" target="_blank" rel="noopener">
+            <div class="frame">
+              <img src="assets/work/ghats.jpg" width="549" height="686" loading="lazy" alt="Smoke and firelight over riverside ghat steps at dusk" />
+              <span class="play" aria-hidden="true"><svg><use href="#i-play" /></svg></span>
+            </div>
+            <div class="caption"><strong>The Ghats</strong><span>Reel</span></div>
+          </a>
+
+          <a class="tile" href="https://www.instagram.com/pixelsandpasta/reel/DSCzQF7koQP/" target="_blank" rel="noopener">
+            <div class="frame">
+              <img src="assets/work/night-fair.jpg" width="461" height="576" loading="lazy" alt="Crowds walking between lit stalls at a night fair" />
+              <span class="play" aria-hidden="true"><svg><use href="#i-play" /></svg></span>
+            </div>
+            <div class="caption"><strong>Night Fair</strong><span>Reel</span></div>
+          </a>
+
+          <a class="tile" href="https://www.instagram.com/pixelsandpasta/reel/DVIYpKNEof2/" target="_blank" rel="noopener">
+            <div class="frame">
+              <img src="assets/work/trek-crew.jpg" width="284" height="355" loading="lazy" alt="Trekkers on a mountain trail" />
+              <span class="play" aria-hidden="true"><svg><use href="#i-play" /></svg></span>
+            </div>
+            <div class="caption"><strong>Side Quests</strong><span>Vlog</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" style="padding-top: 0">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>What I make</h2>
+        </div>
+        <div class="services">
+          <div class="service">
+            <span class="num">01</span>
+            <h3>Travel vlogs</h3>
+            <p class="muted">Day-by-day films from treks, road trips and slow weekends — told honestly, cut tight.</p>
+          </div>
+          <div class="service">
+            <span class="num">02</span>
+            <h3>Photography</h3>
+            <p class="muted">Landscapes, street scenes and food stills, shot on location in natural light.</p>
+          </div>
+          <div class="service">
+            <span class="num">03</span>
+            <h3>Videography</h3>
+            <p class="muted">Short-form reels for destinations, stays, cafés and events. Open to collaborations.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" style="padding-top: 0">
+      <div class="wrap about">
+        <div class="about-img">
+          <img src="assets/logo.jpg" width="630" height="630" loading="lazy" alt="Illustrated Pixels & Pasta badge of a traveller holding a camera" />
+        </div>
         <div>
-          <div class="profile-header">
-            <div class="avatar">
-              <!-- Replace with your own portrait -->
-              <img src="https://images.pexels.com/photos/91227/pexels-photo-91227.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Portrait" />
-            </div>
-            <div class="profile-header-text">
-              <h2>Your Name</h2>
-              <p>Traveler · Storyteller · Photographer</p>
-            </div>
-          </div>
-
-          <p class="about-text">
-            Collecting cities, not as pins on a map but as moments: a bus ride playlist, the smell of rain on a hostel terrace, a stranger who points you to the right chai stall.
-            This portfolio keeps those fragments in one place.
+          <p class="label">About</p>
+          <h2>Pixels for the places, <em>pasta</em> for the plates.</h2>
+          <p class="muted">
+            Pixels &amp; Pasta is an independent travel channel based in India. The camera goes everywhere —
+            up mountain trails, down river ghats, into crowded trains and late-night fairs.
           </p>
-
-          <div class="mini-grid">
-            <div class="stat-pill">
-              <p class="stat-label">Countries wandered</p>
-              <p class="stat-value">08+</p>
-            </div>
-            <div class="stat-pill">
-              <p class="stat-label">Trips documented</p>
-              <p class="stat-value">24 stories</p>
-            </div>
-            <div class="stat-pill">
-              <p class="stat-label">Favourite lens</p>
-              <p class="stat-value">35mm · f/1.8</p>
-            </div>
-            <div class="stat-pill">
-              <p class="stat-label">Current base</p>
-              <p class="stat-value">Kolkata, India</p>
-            </div>
-          </div>
-
-          <div class="cta-block">
-            <a href="mailto:youremail@example.com?subject=Travel%20collab" class="primary-btn">
-              Say hello for a collab <span>↗</span>
-            </a>
-            <p class="secondary-note">
-              Open to documenting stays, experiences, and slow travel routes for hostels, homestays, and travel brands that care about people as much as places.
-            </p>
-          </div>
+          <p class="muted">
+            The goal is simple: capture what a place actually feels like, and find something good to eat along the way.
+          </p>
         </div>
+      </div>
+    </section>
 
-        <div class="contact-block">
-          <div class="contact-row">
-            <span class="contact-label">Contact</span>
-            <span class="contact-email">youremail@example.com</span>
-          </div>
-
-          <div class="social-row">
-            <div class="social-links">
-              <a class="social-pill" href="https://instagram.com/yourhandle" aria-label="Instagram" target="_blank" rel="noreferrer">IG</a>
-              <a class="social-pill" href="https://wa.me/1234567890" aria-label="WhatsApp" target="_blank" rel="noreferrer">WA</a>
-              <a class="social-pill" href="tel:+911234567890" aria-label="Phone">☎</a>
-            </div>
-            <span class="copyright">© Your Name · 2025</span>
-          </div>
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <p class="label">Contact</p>
+        <h2>Have a place worth <em>filming?</em></h2>
+        <p class="muted">For collaborations, commissions or just a travel tip, send a message.</p>
+        <div class="hero-actions">
+          <a class="btn" href="https://ig.me/m/pixelsandpasta" target="_blank" rel="noopener">Message on Instagram</a>
+          <a class="link" href="https://www.threads.com/@pixelsandpasta" target="_blank" rel="noopener">Threads ↗</a>
         </div>
-      </aside>
+      </div>
     </section>
   </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© <span id="year">2026</span> Pixels &amp; Pasta</span>
+      <a href="https://www.instagram.com/pixelsandpasta/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
